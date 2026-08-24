@@ -1,9 +1,12 @@
 {
   "name": "kaomo",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "main": "dist/cli.js",
   "license": "MIT",
   "author": "antfu <anthonyfu117@hotmail.com>",
+  "contributors": [
+    "atlaxt <atlasyigitaydin@gmail.com>"
+  ],
   "repository": {
     "type": "git",
     "url": "https://github.com/antfu/kaomo"
