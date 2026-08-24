@@ -1,10 +1,20 @@
 import { Mojis } from './kaomoji'
 
-const category = process.argv[2] || undefined
+const args = process.argv.slice(2)
 
-if (category === '-h') {
+if (args[0] === '-h') {
   process.stdout.write(`Avaliable Categories:\n\n  ${Object.keys(Mojis).join('\n  ')}\n\n`)
   process.exit(0)
+}
+
+let category: string | undefined
+let count = 1
+
+for (const arg of args) {
+  if (/^\d+$/.test(arg))
+    count = Math.min(Number(arg), 100)
+  else
+    category = arg
 }
 
 if (category && !Mojis[category]) {
@@ -14,4 +24,5 @@ if (category && !Mojis[category]) {
 
 const moji = category ? Mojis[category] : Object.values(Mojis).flatMap(i => i)
 
-process.stdout.write(`${moji[Math.floor(Math.random() * moji.length)]}\n`)
+const output = Array.from({ length: count }, () => moji[Math.floor(Math.random() * moji.length)])
+process.stdout.write(`${output.join('\n')}\n`)
